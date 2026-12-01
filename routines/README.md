@@ -1,0 +1,40 @@
+# Routines
+
+32 active routines. Two more exist in the design and stay paused, so the full shelf is 34. Prompts are in [catalog.md](catalog.md). Each one is written to paste into a scheduler on Grok Bot, Claude, or Cursor.
+
+The explainer draws some of these as a single pill. The 50k reply shortlist runs twice, morning and afternoon. The comment sweep and the Comment Score push are separate passes. Outliers and trend alerts stay one routine. Add the evening pair, the seven weekday loops, and the monthly recycler, and the count is 32.
+
+Run a few before you run all of them. A good first week:
+
+1. Good Morning brief
+2. Daily idea sync (X bookmarks and Wispr Flow)
+3. Data and AI news and trend radar
+4. Comment sweep
+5. Comment Score push
+6. 50k LinkedIn reply targets (morning, then afternoon once the morning one stays useful)
+7. 2-hour stall check
+8. Evening scorecard
+9. Sunday review
+
+## Shared rules
+
+Every prompt already includes these. They match [the head-of-social skill](../skills/head-of-social/SKILL.md).
+
+- Draft only. Buffer writes use `saveToDraft: true` and omit `mode` and `dueAt`.
+- Never comment, react, follow, or message. You post those yourself.
+- Never open LinkedIn while logged in.
+- If nothing material changed, the only output is `QUIET`.
+- No invented numbers. No employer names. No private names.
+
+## Clock
+
+The reference system runs weekdays from 7:05 AM through 8:16 PM Pacific. Move the clock to `<YOUR_TIMEZONE>`. Keep the order: brief, then inputs, then drafts, then the post-time checks, then the evening numbers.
+
+Weekly routines are one per day, Monday through Sunday. The monthly recycler runs on the 1st.
+
+## Paused on purpose
+
+- **Calendar sync**, as its own ping. The morning brief already reads the day. A second ping was noise.
+- **Second-wave timer**, as its own ping. Post momentum already checks whether a post is still moving after the first day.
+
+Leave both off until a Sunday review shows a real gap. Turning them on means editing [the changelog](../docs/tactics-changelog.md), not just enabling a cron.
