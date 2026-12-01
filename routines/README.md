@@ -13,8 +13,9 @@ Run a few before you run all of them. A good first week:
 5. Comment Score push
 6. 50k LinkedIn reply targets (morning, then afternoon once the morning one stays useful)
 7. 2-hour stall check
-8. Evening scorecard
-9. Sunday review
+8. Daily fixed-age snapshot (routine 19). It has to run on the days a post turns 24 hours, 72 hours, and 7 days old, or Sunday has no number to score.
+9. Evening scorecard
+10. Sunday review
 
 ## Shared rules
 
@@ -35,6 +36,6 @@ Weekly routines are one per day, Monday through Sunday. The monthly recycler run
 ## Paused on purpose
 
 - **Calendar sync**, as its own ping. The morning brief already reads the day. A second ping was noise.
-- **Second-wave timer**, as its own ping. Post momentum already checks whether a post is still moving after the first day.
+- **Second-wave timer**, as its own ping. Routine 19 already writes the 24-hour snapshot.
 
 Leave both off until a Sunday review shows a real gap. Turning them on means editing [the changelog](../docs/tactics-changelog.md), not just enabling a cron.

@@ -35,7 +35,9 @@ Which row is the median, and why (the Nth value): `<one line>`
 
 ## How to score a new post
 
-Compare impressions to the frozen median. Keep the read age on the row so you never mix a 2-hour read with a lifetime read.
+Compare impressions to the frozen median using a row from [snapshots.csv](snapshots.csv). Routine 19 writes that file once per post per band (`24h`, `72h`, `7d`) while the post is still inside the band. Sunday scoring reads the `72h` row, and the `7d` row when it exists. Keep the band on the ledger row.
+
+Do not score a post from the Buffer total on review day. A Monday post opened again on Sunday is about six days old. That total is not the 72-hour number. If the snapshot row is missing, mark the band missed. Do not backfill it from the later total.
 
 | Multiple | Label |
 | --- | --- |

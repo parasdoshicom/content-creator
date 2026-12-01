@@ -1133,11 +1133,19 @@ voice → <a href="https://github.com/parasdoshicom/your-voice">parasdoshicom/yo
   function open() { var c = cur(); btns.forEach(function (b, i) { i === c ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }); ov.classList.add('open'); (btns[c] || btns[0]).focus(); }
   function close() { ov.classList.remove('open'); }
   document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select,[contenteditable]')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     var k = e.key;
-    if (k === 'g' || k === 'G') { e.preventDefault(); ov.classList.contains('open') ? close() : open(); return; }
     if (k === 'Escape') { close(); return; }
+    if (k === 'g' || k === 'G') {
+      if (document.querySelector('dialog[open]')) return;
+      e.preventDefault();
+      ov.classList.contains('open') ? close() : open();
+      return;
+    }
     if (ov.classList.contains('open')) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('input,textarea,select,button,a,summary,label,[contenteditable],[role="button"]')) return;
+    if (document.querySelector('dialog[open]')) return;
     if (k === 'f' || k === 'F') { e.preventDefault(); if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {}); return; }
     if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); next(); }
     else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); prev(); }

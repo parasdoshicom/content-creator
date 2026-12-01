@@ -39,7 +39,7 @@ You need a persistent agent (Grok Bot, Claude, or Cursor) with a workspace, a Bu
 - [skills/linkedin-reply-targets/SKILL.md](skills/linkedin-reply-targets/SKILL.md) finds reply targets without a logged-in LinkedIn browser
 - [skills/transcript-intake/SKILL.md](skills/transcript-intake/SKILL.md) refuses a cut-off transcript
 - [routines/README.md](routines/README.md) and [routines/catalog.md](routines/catalog.md) are the 32 routines, by cadence
-- [baseline/frozen-baseline-template.md](baseline/frozen-baseline-template.md) and [baseline/idea-ledger.csv](baseline/idea-ledger.csv) are the scoreboard
+- [baseline/frozen-baseline-template.md](baseline/frozen-baseline-template.md), [baseline/snapshots.csv](baseline/snapshots.csv), and [baseline/idea-ledger.csv](baseline/idea-ledger.csv) are the scoreboard. Snapshots are the 24-hour, 72-hour, and 7-day reads. The ledger copies those rows. It does not use whatever Buffer shows on Sunday.
 - [docs/judgment-layer-buffer-vs-direct.md](docs/judgment-layer-buffer-vs-direct.md) is the publishing air gap
 - [docs/adversarial-reviewers.md](docs/adversarial-reviewers.md) is the two reviewer prompts
 - [docs/tactics-changelog.md](docs/tactics-changelog.md) is where the Sunday review logs a tactic change

@@ -204,7 +204,7 @@ Look at saves first when you can see them, then comments, then impressions. Comp
 
 Then, labeled as hypotheses: three patterns, two next pieces, one thing to stop, one experiment, and the next three or four slots. A finding has to change the queue or the skill. Flag a drop in reach or saves before the operator notices. Confirm which platform you are looking at before you explain a number. Unfollows arrive as a net. Do not invent who left.
 
-Same-age reads from here: 24 hours for a same-day check, 72 hours for the weekly score, 7 days as the second score. Write them to a snapshot. Do not write them into the frozen baseline.
+Same-age reads from here: 24 hours for a same-day check, 72 hours for the weekly score, 7 days as the second score. Routine 19 writes each one once to [baseline/snapshots.csv](../../baseline/snapshots.csv), inside its age window, and never overwrites it. The Sunday review scores those rows. A later lifetime total is a different window. If the 72-hour row is missing, report it missing. Do not backfill it. Do not write any of these reads into the frozen baseline.
 
 ## 10. Deliver
 
@@ -228,7 +228,7 @@ Change freely, and log it: structure, links, the CTA, format, visuals. Propose, 
 
 ## 10c. Ideas, the frozen bar, the 2-hour stall, the voice match
 
-**Score ideas, not posts.** Columns in [idea-ledger.csv](../../baseline/idea-ledger.csv): idea_id, the idea in one line, post URLs, dates, impressions and RC at a fixed read age, the multiple versus the frozen baseline, status (`testing`, `proven`, `resting`, `retired`).
+**Score ideas, not posts.** Columns in [idea-ledger.csv](../../baseline/idea-ledger.csv): idea_id, the idea in one line, post URLs, dates, impressions and RC copied from a row in [snapshots.csv](../../baseline/snapshots.csv), the multiple versus the frozen baseline, status (`testing`, `proven`, `resting`, `retired`). `read_age` is `72h` or `7d`. It is not the age of the post on the day you happen to review it.
 
 An idea is proven once it beats 2x the frozen baseline twice, or 3x once. A proven idea can return after at least 30 days. Keep the winning hook almost word for word. Refresh every number. Do not add a second idea. At most one recycled idea per day. Recycle the idea, not a specific old post. Section 4 still applies (hypothesis, low).
 
@@ -273,7 +273,7 @@ Notes about people and about opportunities appear only as read-only lines in the
 2. Packet: final text, source snippets, which voice profile ran, image plus a 360px check plus alt text, the closest recent posts with RC and age, and a sourced reason this audience might respond. No self-score. No prediction stated as a fact.
 3. Two reviewers, fresh contexts, not the drafter. Use [the prompts](../../docs/adversarial-reviewers.md). One of them restates the takeaway with the packet's takeaway line covered. A mismatch means revise.
 4. Revise until both verdicts are PASS. Do not drop a fact, a label, or a caveat to make the prose smoother.
-5. Refresh the rolling last-10 from Buffer. Put the fetch time on the table. A lifetime count is not a 72-hour count. Leave the frozen file alone.
+5. Refresh the rolling last-10 from Buffer and label it mixed-age. The 72-hour and 7-day multiples come from `baseline/snapshots.csv`. A lifetime count is not a 72-hour count. Leave the frozen file alone. Do not backfill a missing snapshot.
 6. Buffer edits follow section 10.
 
 A fresh context is a new chat that cannot see the drafting thread. Locally:

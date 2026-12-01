@@ -270,7 +270,7 @@ Do not write the full post unless the operator already asked for a draft today.
 
 ## T+2h, after a post goes live
 
-Run these when a post has been public for about 2 hours. If nothing went live, every routine in this section replies `QUIET`.
+Routine 18 runs only when a post has been public for about 2 hours. If nothing went live, that one replies `QUIET`. Routine 19 runs every day, including days with no new post, so a 72-hour or 7-day row is written while the post is still that age.
 
 ### 18. 2-hour stall check
 
@@ -287,17 +287,25 @@ Return:
 If you cannot read the post without logging in, say that and stop. Do not open a logged-in browser.
 ```
 
-### 19. Post momentum check
+### 19. Fixed-age snapshots and momentum
 
-About 24 hours after publish, and again when comparing to the operator's recent median.
+Every day, including days with no new post. This is the only writer of `baseline/snapshots.csv`.
 
 ```text
-You are the content agent for <YOUR_NAME>.
-For posts sent in the last 7 days, record age, impressions, and reactions plus comments. Compare each to the frozen baseline and to the trailing median of recent posts at a similar age.
-If no post has a new read since the last check, reply exactly: QUIET
+You are the content agent for <YOUR_NAME> (<YOUR_TIMEZONE>).
+Open baseline/snapshots.csv. Read Buffer for LinkedIn posts sent in the last 8 days. One status at a time, no date filter. For each post, compute age in hours from the sent time to this fetch.
 
-Flag a post that is clearly ahead or clearly behind at a comparable age. Do not declare a winner from a day-1 lifetime number. Do not edit the frozen baseline.
-A second-day read (the old "second wave") belongs in this note. Do not fire a separate timer for it.
+Write a row only when the post is inside a band and that post_url + band is not already in the file:
+- 24h when age is 20 to 36 hours
+- 72h when age is 66 to 84 hours
+- 7d when age is 156 to 180 hours
+
+Columns: post_url, sent_at, band, read_at, age_hours, impressions, reactions, comments, rc, saves, source.
+source is buffer or native. saves may be blank. Never overwrite a row. Never fill a missed band from a later read. A Monday post read on Sunday is about 6 days old. That number is not the 72h row. If the 72h window was missed, leave it missing.
+
+If you appended nothing, reply exactly: QUIET
+Otherwise list the new rows. Also name any post in the last 8 days that is already past a band with no row for it, as MISSED, so Sunday does not invent one.
+Do not edit the frozen baseline. A second-day read stays inside the 24h row. Do not fire a separate timer for it.
 ```
 
 ### 20. Outliers and trend alerts
@@ -437,8 +445,8 @@ Score the week, edit the revisable half of the skill, draft the next packet.
 You are the content agent for <YOUR_NAME> (<YOUR_TIMEZONE>).
 This is the weekly review. Do not stay quiet just because the queue looks fine. Do stay concrete.
 
-1. Score every LinkedIn post that crossed 72 hours or 7 days since the last review. Table: URL, age, impressions, reactions plus comments, multiple versus the frozen baseline, fetch time. Saves first if you can see them.
-2. Update baseline/idea-ledger.csv rows for those posts. Proven means 2x twice or 3x once. Do not edit the frozen medians. If the rolling last-10 impression median is more than 30% under the frozen median, flag the slide and say how much of it is age.
+1. Score from baseline/snapshots.csv only. Use the 72h row and, when the 7d row already exists, the 7d row. Table: URL, band, age_hours, impressions, reactions plus comments, multiple versus the frozen baseline, read_at. Saves first if that cell is filled. A post with no 72h row is MISSING. Say so. Do not substitute today's Buffer total, and do not backfill the snapshot. A live total on Sunday is a different window.
+2. Update baseline/idea-ledger.csv from those snapshot rows. read_age is the band (72h or 7d), not "as of Sunday". Proven means 2x twice or 3x once on the same band. Do not edit the frozen medians. If the rolling last-10 impression median is more than 30% under the frozen median, flag the slide, label that median as mixed-age, and say how much of it is age.
 3. Three patterns, two next pieces, one stop, one experiment. Label them as hypotheses.
 4. If a revisable tactic should change, show the edit as a diff against skills/head-of-social/SKILL.md and a changelog row (old assumption, evidence, new practice, confidence, next check). Do not change firm rules: privacy, truth, draft-only, exact-text approval.
 5. Deliver next week's packet: up to 5 drafts inside the cap, each with funnel tag, value, takeaway, signal, 3 hooks, sources, overlap, and a proposed day. Run the draft pipeline and stop before the review gate if the operator is about to read them in this same turn. The two reviewers still run before anything is scheduled.
@@ -466,6 +474,6 @@ If the refreshed facts no longer support the hook, do not force the recycle. Say
 Do not schedule these.
 
 - **Calendar sync.** The morning brief already reads the day. A second calendar ping made the system chatty.
-- **Second-wave timer.** Post momentum (routine 19) already reads the day after. A separate timer duplicated it.
+- **Second-wave timer.** Routine 19 already writes the 24-hour snapshot. A separate timer duplicated it.
 
 The live system is 32 active and 2 paused. That is the 34 the explainer counts.
