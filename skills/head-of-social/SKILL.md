@@ -49,6 +49,8 @@ Log every tactic change in [docs/tactics-changelog.md](../../docs/tactics-change
 
 The reference system behind the visual explainer froze a LinkedIn baseline at 2,327 median impressions and 16 median reactions plus comments (one calendar month, n=19, set 2026-11-18, never recomputed). That is a worked example. Your bar is the file you freeze from your own posts. Method: [frozen-baseline-template.md](../../baseline/frozen-baseline-template.md).
 
+The reference milestone is 25,000 LinkedIn followers by the end of Q1 2027 (March 31, 2027). From 20,060 on Dec 1, 2026, that is 4,940 followers over 120 days, about 41 a day, against a recent pace of about 25. Your count, your goal, and your date replace `<YOUR_FOLLOWER_COUNT>`, `<YOUR_FOLLOWER_GOAL>`, and `<YOUR_GOAL_DATE>`. Show the same arithmetic: gap divided by days left.
+
 ## 0. Boundaries (always, FIRM)
 
 - Draft only. Never enqueue, schedule, publish, comment, react, follow, invite, message, buy, or change a plan.

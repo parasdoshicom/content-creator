@@ -17,7 +17,7 @@ Same section order as the page. Copy is final; no em dashes; every number is sou
 - **Figure:** 16-year timeline. Blogging, year after year → the pause (manager → executive, a growing family) → back, with agents (18-week streak, 20,060 followers).
 - **Caption:** Writing is not new for me. The time to do it every week was the missing piece. Agents gave that back.
 - **Proof:** three screenshots (LinkedIn impressions, LinkedIn followers 365 days, Buffer 18-week streak).
-- **Pace bars:** now ~25/day vs ~165/day needed for 25,000 by Dec 31 (from 20,060). Recent pace 21–25/day.
+- **Pace bars:** now ~25/day vs ~41/day needed for 25,000 by the end of Q1 2027 (Mar 31, 2027). From 20,060 on Dec 1, 2026 that is 4,940 followers over 120 days. Recent pace 21–25/day.
 - **Line:** The agent posts that gap in my evening report. It does not say "on track" without a dated number from Buffer.
 
 ## B · What I tried: Three tries. The first got banned. The second got expensive.
@@ -74,7 +74,7 @@ Same section order as the page. Copy is final; no em dashes; every number is sou
 1. Buffer metrics lag ~24h → logged-out public read at 2h (weak signal) + native impressions.
 2. AI slop and voice drift → your-voice + 10-post voice match + two fresh-context reviewers.
 3. 32 routines, too chatty → quiet unless something changed.
-4. Growth is real and behind goal (~25/day vs ~165/day) → no fix yet; the system prints the gap every evening.
+4. Growth is real and behind goal (~25/day vs ~41/day to reach 25,000 by Mar 31, 2027) → no fix yet; the system prints the gap every evening.
 
 ## Crash course: ten content rules the system enforces.
 1. 4–5 LinkedIn posts a week (3 reach, 2 depth). 2. 24–36 hours apart. 3. Hook in the first 2 lines. 4. End with an either/or question. 5. Ground it in something you did. 6. Post a second-beat comment in the first hour. 7. Reply to every comment, fast. 8. Score ideas, not posts. 9. Freeze your baseline. 10. Steal one rule a week; retire it after 3 misses.
@@ -92,7 +92,8 @@ Same section order as the page. Copy is final; no em dashes; every number is sou
 
 ## Sources
 - Followers, impressions, 365-day growth: LinkedIn native analytics, Dec 1, 2026. Streak: Buffer, Dec 1, 2026.
-- Recent pace: Buffer Insights daily snapshots, 18,782 (Oct 13) → 19,985 (Nov 30).
+- Recent pace: Buffer Insights daily snapshots, 18,782 (Oct 13) → 19,985 (Nov 30), about 21–25 a day.
+- Milestone pace: 25,000 by Mar 31, 2027. From 20,060 on Dec 1, 2026 that is 4,940 followers over 120 days, about 41 a day.
 - Frozen baseline: October 2026 LinkedIn posts (n=19), set Nov 18, 2026.
 - Earned media value: estimate at $50–$100 CPM, senior B2B / tech LinkedIn; not revenue.
 - Get Stanley pricing: Paras's own subscription experience.

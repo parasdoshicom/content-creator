@@ -9,6 +9,8 @@ The operating system behind one LinkedIn practice. As of Dec 1, 2026:
 
 That dollar figure is what the same reach would cost as paid LinkedIn ads at a senior B2B / tech rate of $50 to $100 per 1,000 impressions. It is an estimate. It is not revenue.
 
+Next milestone: 25,000 LinkedIn followers by the end of Q1 2027 (March 31, 2027). From 20,060 on Dec 1, 2026, 4,940 followers remain and 120 days remain, about 41 a day. Recent pace is about 25 a day. The evening report prints that gap.
+
 One agent drafts. You approve the exact text. Buffer is the only way a post goes live.
 
 **Visual explainer:** [parasdoshicom.github.io/content-creator](https://parasdoshicom.github.io/content-creator/)
