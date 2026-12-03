@@ -31,9 +31,9 @@ Passed on, on purpose:
 
 One agent holds the Buffer connection. Everyone else stays read-only.
 
-Every create or edit uses `saveToDraft: true` and omits `mode` and `dueAt`. Buffer's default queue can attach a time and publish it. An unscheduled draft cannot.
+Every draft create or edit uses `saveToDraft: true` and omits `mode` and `dueAt`. Buffer's default queue can attach a time and publish it. An unscheduled draft cannot.
 
-Scheduling happens in a later turn, only after you approve that exact string, and only through [the slot skill](../skills/buffer-slot-scheduler/SKILL.md). The agent reads the post back and reports the receipt. It does not say "live" because the call returned.
+Where separately authorized, scheduling happens in a later turn through [the slot skill](../skills/buffer-slot-scheduler/SKILL.md) after you approve the exact reviewed draft version, channel and slot with timezone. The workflow reads the queue before any retry and reports the verified receipt. It does not say "live" because the call returned.
 
 Buffer also returns the numbers the loop needs: impressions, reactions, comments, and Comment Score (speed in the first two hours, reply rate, consistency). Those reads stay on the official API. They are not a reason to open LinkedIn while logged in.
 

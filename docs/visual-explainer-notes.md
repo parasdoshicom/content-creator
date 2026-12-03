@@ -17,7 +17,7 @@ Same section order as the page. Copy is final; no em dashes; every number is sou
 - **Figure:** 16-year timeline. Blogging, year after year → the pause (manager → executive, a growing family) → back, with agents (18-week streak, 20,060 followers).
 - **Caption:** Writing is not new for me. The time to do it every week was the missing piece. Agents gave that back.
 - **Proof:** three screenshots (LinkedIn impressions, LinkedIn followers 365 days, Buffer 18-week streak).
-- **Pace bars:** now ~25/day vs ~41/day needed for 25,000 by the end of Q1 2027 (Mar 31, 2027). From 20,060 on Dec 1, 2026 that is 4,940 followers over 120 days. Recent pace 21–25/day.
+- **Pace bars (Dec 1 snapshot):** ~25/day vs ~41/day needed for 25,000 by the end of Q1 2027 (Mar 31, 2027). From 20,060 on Dec 1, 2026 that is 4,940 followers over 120 days. Recent pace 21–25/day.
 - **Line:** The agent posts that gap in my evening report. It does not say "on track" without a dated number from Buffer.
 
 ## B · What I tried: Three tries. The first got banned. The second got expensive.
@@ -54,7 +54,7 @@ Same section order as the page. Copy is final; no em dashes; every number is sou
 
 ## B · Rituals: Every ritual I loved in Get Stanley, rebuilt: 32 routines on a clock.
 - **Morning (weekdays from 7:05 AM PT):** Good Morning brief, data + AI news and trend scan, 50K+ LinkedIn reply shortlist (AM + PM), comment sweep with reply-now drafts, queue gaps + slot health, daily idea sync (X bookmarks, voice notes), draft gardening, pre-publish QA, X reply + quote picks, Hypeman, network boost picks, new people in orbit, opportunity watch, mentions + risk sentry, meetings + shipped work → drafts.
-- **T+2h:** early-traction stall check (logged-out public URL + native 2h impressions; normal ~500; under 30% / ~150 flags delete-and-repost-next-week; reactions alone are a weak signal), post momentum check, outliers + trend alerts, LinkedIn winner → X, cross-post LinkedIn winner.
+- **T+2h:** early-traction stall check (logged-out public URL + native 2h impressions; normal ~500; under 30% / ~150 flags a stall for operator review; reactions alone are a weak signal; deleting stays with the operator), post momentum check, outliers + trend alerts, LinkedIn winner → X, cross-post LinkedIn winner.
 - **Evening (until 8:16 PM PT):** follower growth + pace scorecard, evening report.
 - **Weekly:** Mon GitHub scan + Reddit pain points · Tue newsletter → X · Wed repurpose · Thu Substack notes + Reddit · Fri accounts to follow · Sat learn from top creators (1 binding rule) · Sun review vs frozen baseline, edit skill, 5 drafts.
 - **Monthly (the 1st):** proven-idea recycler (2× twice or 3× once, after 30+ days rest, winning hook + fresh numbers).
