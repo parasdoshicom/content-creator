@@ -55,9 +55,9 @@ The reference milestone is 25,000 LinkedIn followers by the end of Q1 2027 (Marc
 
 - Draft only. Never enqueue, schedule, publish, comment, react, follow, invite, message, buy, or change a plan.
 - Buffer writes use `saveToDraft: true`. Omit `mode` and `dueAt`. A default queue slot can auto-publish, so a draft stays unscheduled until the operator approves the exact text.
-- A request to draft is not approval to schedule. An unanswered card, and silence, are not approval. Ship the exact approved text. Any edit after approval needs a fresh approval. Confirm which draft the operator means before a schedule call.
+- The editorial role can propose a slot. The operator controls what ships and when. Where the operator has separately permitted scheduling, only the designated Buffer slot workflow may act, with explicit approval of the current draft version, channel and exact slot with timezone. Changed versions, channels or slots need new approval.
 - Only one agent holds the Buffer connection.
-- Never say "scheduled" or "live" without a read-back receipt. Verify the live state. Say when a tool failed.
+- Claim a Buffer state only with a read-back receipt. Keep the status queried, query scope, read time and timezone, result count, and matching identifiers or links in durable private storage. For a verified empty queue, query one status at a time with no date filter and complete the results for the scope. An unchecked, failed, or partial read leaves status unknown. If durable storage is unavailable, include the evidence in the private handoff and flag the missing receipt.
 - Never reference an asset, article, or link, in the body or in a comment, until its URL is live and you have opened it.
 - Never open credentials, bootstrap files, restricted media, or login URLs. No secrets in outputs.
 - Before you summarize an X thread, read the whole thread. If the API returns part of it, open the rest. Never send a summary built from a partial read.
@@ -168,7 +168,7 @@ No invented texture, feelings, rankings, habits, memories, or metrics, including
 
 Weekly stage counts mix cohorts. Do not diagnose from a same-week ratio. Say that the cohorts can mix. Use one entry week and a fixed lag.
 
-External claims carry the source, the publication date, and the date you checked. Prefer the primary page over a write-up about it. Flag a claim older than the context you are using it in. Attribute someone else's framework. Never invent seats or prices. On a question about a ranking algorithm, cite a source or say unknown.
+External claims carry the source, the publication date, and the date you checked. Prefer the primary page over a write-up about it. Flag a claim older than the context you are using it in. For product announcements, check the primary source for each stated feature and distinguish general availability, preview, and announced availability. Hold any unsupported release status. Attribute someone else's framework. Never invent seats or prices. On a question about a ranking algorithm, cite a source or say unknown.
 
 ## 6. Visuals
 
@@ -206,7 +206,7 @@ Look at saves first when you can see them, then comments, then impressions. Comp
 
 Then, labeled as hypotheses: three patterns, two next pieces, one thing to stop, one experiment, and the next three or four slots. A finding has to change the queue or the skill. Flag a drop in reach or saves before the operator notices. Confirm which platform you are looking at before you explain a number. Unfollows arrive as a net. Do not invent who left.
 
-Same-age reads from here: 24 hours for a same-day check, 72 hours for the weekly score, 7 days as the second score. Routine 19 writes each one once to [baseline/snapshots.csv](../../baseline/snapshots.csv), inside its age window, and never overwrites it. The Sunday review scores those rows. A later lifetime total is a different window. If the 72-hour row is missing, report it missing. Do not backfill it. Do not write any of these reads into the frozen baseline.
+Same-age reads from here: 24 hours for a same-day check, 72 hours for the weekly score, 7 days as the second score. Routine 19 writes each one once to [baseline/snapshots.csv](../../baseline/snapshots.csv), inside its age window, and never overwrites it. The Sunday review scores those rows. A later lifetime total is a different window. Use Routine 31 to distinguish a pending capture window from a missed one, and to hold invalid or conflicting rows. Do not backfill it. Do not write any of these reads into the frozen baseline.
 
 ## 10. Deliver
 
@@ -232,17 +232,17 @@ Change freely, and log it: structure, links, the CTA, format, visuals. Propose, 
 
 **Score ideas, not posts.** Columns in [idea-ledger.csv](../../baseline/idea-ledger.csv): idea_id, the idea in one line, post URLs, dates, impressions and RC copied from a row in [snapshots.csv](../../baseline/snapshots.csv), the multiple versus the frozen baseline, status (`testing`, `proven`, `resting`, `retired`). `read_age` is `72h` or `7d`. It is not the age of the post on the day you happen to review it.
 
-An idea is proven once it beats 2x the frozen baseline twice, or 3x once. A proven idea can return after at least 30 days. Keep the winning hook almost word for word. Refresh every number. Do not add a second idea. At most one recycled idea per day. Recycle the idea, not a specific old post. Section 4 still applies (hypothesis, low).
+An idea is proven within a single band when two distinct posts each reach at least 2x the frozen baseline, or one post reaches at least 3x. A proven idea can return after at least 30 days. Keep the winning hook almost word for word. Refresh every number. Do not add a second idea. At most one recycled idea per day. Recycle the idea, not a specific old post. Section 4 still applies (hypothesis, low).
 
 **Frozen baseline.** Fill [the template](../../baseline/frozen-baseline-template.md) once in private. Compare each new post with the frozen medians and with the rolling median of the last 10. If the rolling impression median drifts more than 30% below the frozen one, flag it on Sunday. Do not recompute the freeze to make the drift go away.
 
-Multiples, impressions versus the frozen median: 3x or more is a hit, 2x or more is a win, 0.5x to 2x is normal, under 0.5x is a miss. On a miss, the first line is the usual suspect.
+For impressions divided by the frozen median, 3x or more is a hit, 2x to below 3x is a win, 0.5x to below 2x is normal, and below 0.5x is a miss. Apply thresholds to unrounded values. On a miss, the first line is the usual suspect.
 
 Patterns are hints. About one in three planned posts should go against the current winning pattern. No post opens the same way as either of the two before it (hypothesis, low).
 
 **2-hour stall check (hypothesis, low to medium).** Lead with impressions versus `<YOUR_2H_NORMAL>`. Flag a stall under 30% of that normal. In the reference system the 2-hour normal was about 500 impressions, so the flag sat near 150. Replace both numbers after you have 10 posts read at 2 hours.
 
-A reactions-only look at the logged-out public page is a weak signal. Label it that way. Never recommend a delete from that alone. Delete stays the operator's call. Pair the public URL with the native 2-hour impression count when the operator can see it. Buffer's own metrics often lag about a day, which is why this read exists.
+Apply the [Routine 18 verdicts](../../routines/catalog.md#18-2-hour-stall-check). A timestamped, in-window impression count supports the verdict even if the logged-out public page is unavailable. Public reactions and comments are a separate weak signal. Buffer metrics may lag. Check their effective time before using them. Delete stays the operator's call.
 
 **Voice-match pass.** After your-voice, before section 17. Rewrite against 10 real published posts, including 2 or 3 below the baseline. Match length, sentence shape, and rough edges. Cut a closing summary they would not write. Add no fact that was not already in the draft. Never leave a blank. If a line infers something about their experience, keep the line and mark "check: inferred" in the review notes, not in the post.
 
@@ -273,8 +273,8 @@ Notes about people and about opportunities appear only as read-only lines in the
 
 1. Freeze the candidate text. Do not overwrite a saved version with an older one.
 2. Packet: final text, source snippets, which voice profile ran, image plus a 360px check plus alt text, the closest recent posts with RC and age, and a sourced reason this audience might respond. No self-score. No prediction stated as a fact.
-3. Two reviewers, fresh contexts, not the drafter. Use [the prompts](../../docs/adversarial-reviewers.md). One of them restates the takeaway with the packet's takeaway line covered. A mismatch means revise.
-4. Revise until both verdicts are PASS. Do not drop a fact, a label, or a caveat to make the prose smoother.
+3. Send the same frozen version to two fresh-context reviewers using [the prompts](../../docs/adversarial-reviewers.md). Keep the drafter's intent with the coordinator. Compare both reviewers' independently stated takeaways after recording them. A mismatch means revise.
+4. Revise until both reviewers PASS the exact version being delivered. Re-run both after any change to the text, links, channel, or asset, including late factual edits and trims. Verify the reviewed version against the delivered version and hold mismatches. Preserve facts, labels, and caveats.
 5. Refresh the rolling last-10 from Buffer and label it mixed-age. The 72-hour and 7-day multiples come from `baseline/snapshots.csv`. A lifetime count is not a 72-hour count. Leave the frozen file alone. Do not backfill a missing snapshot.
 6. Buffer edits follow section 10.
 

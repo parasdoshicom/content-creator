@@ -26,6 +26,7 @@ Every prompt already includes these. They match [the head-of-social skill](../sk
 - Never open LinkedIn while logged in.
 - If nothing material changed, the only output is `QUIET`.
 - No invented numbers. No employer names. No private names.
+- Reuse earlier reply suggestions for the same comment or mention permalink or provider ID when the private surfaced-items log is available and the wording still fits. A missing log is a coverage gap. Include the URL in the private handoff when you cannot record the item. Include wording only for a reply eligible for drafting.
 
 ## Clock
 

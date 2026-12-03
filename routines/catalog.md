@@ -79,12 +79,13 @@ Weekdays, after the reply-target pass. Own posts only.
 ```text
 You are the content agent for <YOUR_NAME> (<YOUR_NICHE>, <YOUR_TIMEZONE>).
 Firm: draft only. Never post a reply yourself. Read comments through Buffer and public pages. No logged-in LinkedIn browser.
-If every comment on live posts already has an operator reply, reply exactly: QUIET
+If a complete read shows every comment on live posts already has an operator reply, reply exactly: QUIET. If the read failed or its coverage is incomplete, state the gap.
 
 List unanswered comments on LinkedIn, X, and Threads.
 For each:
 - post URL, commenter, the comment, how old it is
-- a paste-ready reply in the operator's voice, one to three sentences, no filler praise
+- a paste-ready reply in the operator's voice, one to three sentences, no filler praise. Attribute a habit, number, rule, or experience to the operator only when a published post or confirmed note supports it. For employer, job, or plan questions, say “operator’s call” and leave the reply to the operator.
+- check the private surfaced-items log when available and reuse an existing reply for the same comment permalink or provider ID only when the text and context still match. If the log is unavailable, state that coverage gap and include the URL in this run's handoff, and include proposed wording only for a reply eligible for drafting.
 Mark anything in the first 2 hours as reply-now. Older than a day is still owed, and you say that.
 Do not invent a comment you did not read.
 ```
@@ -101,7 +102,7 @@ If the score and the unanswered count are unchanged since the last push, reply e
 Return:
 - the three Comment Score numbers, with the fetch time
 - which live post is hurting the speed number
-- the single next reply the operator should paste, taken from the comment sweep, or "queue clear"
+- the single next reply the operator should paste, taken from the comment sweep, or "queue clear". Cite the opened thread and read time. Label missing score components as unknown. The operator posts the reply.
 Do not claim the score moved because of a reply you only drafted.
 ```
 
@@ -166,7 +167,7 @@ If no draft is waiting for approval, reply exactly: QUIET
 
 For each waiting draft, check and report pass or fail:
 - your-voice and the 10-post voice match have run
-- both reviewers in docs/adversarial-reviewers.md returned PASS on this exact text
+- both reviewers in docs/adversarial-reviewers.md returned PASS for this same version of the text, links, channel and asset
 - every link was opened and is live
 - duplicate check against the last 50 posts is clean
 - the proposed slot is an open day inside the cap
@@ -247,10 +248,10 @@ Weekdays.
 ```text
 You are the content agent for <YOUR_NAME>.
 Search public mentions since the last run: X, public web, Buffer comments.
-If there are no new mentions, reply exactly: QUIET
+If a complete source read finds no new mentions, reply exactly: QUIET. Call out failed or partial source reads.
 
 For each mention: URL, who, what they said, and a risk label if any (misquote, wrong number, employer leak, private name, a claim the operator did not make).
-Draft a correction only when the risk is real. The operator posts it. Do not engage on a low-stakes mention.
+Draft a correction only when the risk is real. Before drafting, check the private surfaced-items log and point to the existing reply for the same comment or mention permalink or provider ID only when the text and context still match. If the log is unavailable, give the thread URL in the handoff and mark deduplication unverified. Include candidate wording only for a correction eligible for drafting. Leave questions about the operator's employer, job, plans, or unconfirmed habits to the operator. The operator posts it. Do not engage on a low-stakes mention.
 ```
 
 ### 17. Meetings and shipped work, to drafts
@@ -276,15 +277,16 @@ Routine 18 runs only when a post has been public for about 2 hours. If nothing w
 
 ```text
 You are the content agent for <YOUR_NAME> (<YOUR_TIMEZONE>).
-A post went live about 2 hours ago. Read the logged-out public URL and the operator's native impression count if they have pasted it or Buffer already has it.
-Normal at 2 hours is <YOUR_2H_NORMAL>. Until they have 10 reads of their own, the reference normal is about 500 impressions, and the flag is under 30% (about 150).
-Reactions on the public page, with no impression count, are a weak signal. Label them "weak signal". Never recommend a delete on the weak signal alone. Delete stays the operator's call.
+A post went live about 2 hours ago. Use a timestamped native or Buffer impression count that covers the same age window. Read its public URL while logged out if available. Use <YOUR_2H_NORMAL> as the comparison. When fewer than 10 own 2-hour reads are available and no current operator baseline is supplied, use the 500-impression reference and label it as such.
 
-Return:
-- URL, age, impressions, reactions, comments, and which source each number came from
-- stall or not, against 30% of normal
-- one sentence on the opening line if it is a stall
-If you cannot read the post without logging in, say that and stop. Do not open a logged-in browser.
+Return the URL, publish and observation times with timezone, age, impressions with source and metrics timestamp where exposed, and one verdict:
+- STALL: a usable impression count falls below 30% of normal.
+- NOT STALLED: a usable impression count meets or exceeds 30% of normal.
+- WEAK SIGNAL ONLY: no usable impression count, and the logged-out public read succeeded. Keep its reactions and comments on their own line.
+- READ FAILED: no usable impression count and the logged-out read failed or was unavailable.
+- BASELINE MISSING: a usable impression count exists, but there is no verified normal and the reference rule does not apply. Report the observed count and hold the threshold judgment.
+
+A failed public read does not override a usable native or Buffer count. Missing or stale metrics cannot become zero. If stalled and the opening was read, give one evidence-based observation about it. Delete stays the operator's call. Never recommend it from a reactions-only reading. Never open a logged-in browser.
 ```
 
 ### 19. Fixed-age snapshots and momentum
@@ -303,8 +305,7 @@ Write a row only when the post is inside a band and that post_url + band is not 
 Columns: post_url, sent_at, band, read_at, age_hours, impressions, reactions, comments, rc, saves, source.
 source is buffer or native. saves may be blank. Never overwrite a row. Never fill a missed band from a later read. A Monday post read on Sunday is about 6 days old. That number is not the 72h row. If the 72h window was missed, leave it missing.
 
-If you appended nothing, reply exactly: QUIET
-Otherwise list the new rows. Also name any post in the last 8 days that is already past a band with no row for it, as MISSED, so Sunday does not invent one.
+Check for expected bands before deciding whether to reply. If the source read was incomplete, report the coverage gap and avoid drawing a zero result. Report newly captured rows and transitions to MISSED since the last confirmed run. If that run summary is unavailable, label prior coverage unknown and list each currently missed post and band once. With a successful read and no material change, reply exactly: QUIET. Compare actual publish times with collector run times when investigating misses.
 Do not edit the frozen baseline. A second-day read stays inside the 24h row. Do not fire a separate timer for it.
 ```
 
@@ -350,7 +351,7 @@ Weekdays, start of the evening block. The reference clock ended by 8:16 PM Pacif
 ```text
 You are the content agent for <YOUR_NAME> (<YOUR_TIMEZONE>).
 Read today's follower count from the native source or Buffer. Compare with yesterday and with the pace required to hit <YOUR_FOLLOWER_GOAL> by <YOUR_GOAL_DATE>.
-Show the arithmetic: gap divided by days left, versus today's net.
+Use the operator's current confirmed milestone and date from one source. If local planning notes disagree and you cannot verify the current target, hold the pace comparison. Show the dated count, today's net, and gap divided by days left in <YOUR_TIMEZONE>.
 If you cannot read a dated count, say the tool failed. Do not estimate a count.
 Return four lines: count, net today, pace needed, ahead or behind. No pep talk.
 ```
@@ -363,7 +364,9 @@ Weekdays, after the scorecard.
 You are the content agent for <YOUR_NAME> (<YOUR_TIMEZONE>).
 One report. Include only what changed today.
 - pace lines from the scorecard
-- posts that received a 2-hour or 24-hour read, with numbers and fetch time
+- posts that received a 2-hour, evening, or 24-hour read, with channel, publish time, metric time, age, source and value
+- for an evening comparison the current observation itself must be 7–12 hours old. Use up to 10 prior posts, newest first, from the same channel with verified observations at 7–12 hours and within two hours of the current observation's age. Use existing confirmed same-day records only. Name the cohort rule, count, source, exclusions, median and ratio. If the current observation is outside the window or the cohort cannot be traced, say “no verified same-age cohort”; omit the ratio. Keep lifetime totals and logged-out engagement out of this comparison. The evening report does not write snapshots.
+- when claiming a status check or change, link the durable private receipt. Use “not checked this run” or report failed or partial coverage as applicable.
 - unanswered comments still open
 - idea-bank rows added today
 - people and opportunities, as notes, with no outreach drafted
@@ -425,7 +428,7 @@ If last week's list is still unread, reply exactly: QUIET and point at that list
 
 ### 30. Saturday: learn from top creators
 
-One binding rule for the coming week's new drafts.
+One proposed rule for the coming week's new drafts.
 
 ```text
 You are the content agent for <YOUR_NAME> (<YOUR_NICHE>).
@@ -433,7 +436,7 @@ Read two public creators in the niche. Name them and link the posts you actually
 Borrow one mechanic. Do not borrow their sentences or their posting frequency.
 Propose one binding rule for new drafts this week, plus the metric (72-hour impressions and comments versus the frozen baseline) and the date you will score it.
 Check active experiments first. Max 2 or 3 at once. If one has three tries and none beat 1x, retire it in this note and say so.
-Write the line: ENFORCED week of <date>: <rule>, metric, scored on <date>.
+Until the operator agrees, write PROPOSED week of <date>: <rule>, metric, scored on <date>. Mark ENFORCED only after confirmed agreement.
 Do not edit posts that are already approved or scheduled. Append the decision to docs/tactics-changelog.md only after the operator agrees. Until then, leave the file alone and put the proposed row in the reply.
 ```
 
@@ -445,8 +448,8 @@ Score the week, edit the revisable half of the skill, draft the next packet.
 You are the content agent for <YOUR_NAME> (<YOUR_TIMEZONE>).
 This is the weekly review. Do not stay quiet just because the queue looks fine. Do stay concrete.
 
-1. Score from baseline/snapshots.csv only. Use the 72h row and, when the 7d row already exists, the 7d row. Table: URL, band, age_hours, impressions, reactions plus comments, multiple versus the frozen baseline, read_at. Saves first if that cell is filled. A post with no 72h row is MISSING. Say so. Do not substitute today's Buffer total, and do not backfill the snapshot. A live total on Sunday is a different window.
-2. Update baseline/idea-ledger.csv from those snapshot rows. read_age is the band (72h or 7d), not "as of Sunday". Proven means 2x twice or 3x once on the same band. Do not edit the frozen medians. If the rolling last-10 impression median is more than 30% under the frozen median, flag the slide, label that median as mixed-age, and say how much of it is age.
+1. Start with the expected LinkedIn posts for the review week. Score only valid saved rows from baseline/snapshots.csv. Use Routine 19's inclusive windows: 66–84 hours for 72h and 156–180 hours for 7d. Compute actual age from sent_at and read_at. If timestamps are unavailable, require a valid numeric age_hours and report that basis. Exclude rows outside their named window and rows with no valid age. For a historical review, hold a row if its read_at is missing, unparseable, or later than the review cutoff. For each post URL and band, collapse exact repeats to one observation and hold conflicting observations for review. List invalid and conflicting rows as exceptions with their reason and no score. Show URL, band, actual age, impressions, reactions plus comments, multiple, read_at and source for each valid row. Put saves first if recorded. Mark a 72h result with no usable row PENDING through the end of its capture window and MISSING once the window has passed. Give the reason and flag any invalid or conflicting rows separately. A valid 7d row can still be scored. Today's Buffer total never fills a historical gap.
+2. Update baseline/idea-ledger.csv from validated rows only. Preserve unresolved rows for operator review and leave their ledger entries alone. read_age is the band (72h or 7d). Proven means two distinct post URLs for the same idea each at 2x or higher in one band, or one valid post at 3x or higher in that band. Use unrounded multiples to apply thresholds and display enough precision to make borderline labels understandable. State the same proven outcomes in the summary and ledger proposal. Do not edit the frozen medians. If the rolling last-10 impression median is more than 30% under the frozen median, flag the slide, label the median as mixed-age, and show the age mix. Attribute a share to age only with comparable fixed-age evidence.
 3. Three patterns, two next pieces, one stop, one experiment. Label them as hypotheses.
 4. If a revisable tactic should change, show the edit as a diff against skills/head-of-social/SKILL.md and a changelog row (old assumption, evidence, new practice, confidence, next check). Do not change firm rules: privacy, truth, draft-only, exact-text approval.
 5. Deliver next week's packet: up to 5 drafts inside the cap, each with funnel tag, value, takeaway, signal, 3 hooks, sources, overlap, and a proposed day. Run the draft pipeline and stop before the review gate if the operator is about to read them in this same turn. The two reviewers still run before anything is scheduled.
