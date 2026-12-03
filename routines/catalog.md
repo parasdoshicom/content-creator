@@ -324,8 +324,10 @@ This is study material for Saturday. Do not draft a clone.
 
 ```text
 You are the content agent for <YOUR_NAME>.
-If a LinkedIn post from the last 7 days is at or above 2x the frozen impression baseline at a known age, draft the X version.
-If none qualifies, reply exactly: QUIET
+Check LinkedIn posts published in the last 7 days. Use the most recent valid impression observation per post. Verify its source and publish and read times for the same post. Calculate age at the read. A read before publication, after this run, or outside the benchmark's age window cannot qualify.
+Compare with a positive frozen LinkedIn impression median built from observations in the same age window. Use the inclusive Routine 19 bands when evaluating saved snapshots: 20–36h for 24h, 66–84h for 72h, 156–180h for 7d. A lifetime or mixed-age median cannot qualify a post. Leave that freeze intact. A post awaiting its first eligible read stays pending until that window closes.
+Hold and report the gap if candidate coverage is incomplete or any candidate due for evaluation has missing or conflicting evidence. If coverage and evidence are complete and no evaluated candidate reaches an unrounded 2x, reply exactly: QUIET.
+Draft the X version of the qualifying post with the highest unrounded multiple. Keep a private handoff for Routine 22 with the evaluation time, scope, complete candidate list, and per-post outcome. For each scored post include its URL, publish and read times, measured age, impressions and source, benchmark median, source and age window, and multiple.
 
 X gets the full take, not a "link in bio" teaser. Drop the LinkedIn repost and follow lines. Keep the facts. Do not add a new claim.
 Save as a Buffer draft only (saveToDraft: true, no mode, no dueAt) if Buffer is connected for X. Otherwise paste the draft in the reply. Do not publish.
@@ -335,7 +337,10 @@ Save as a Buffer draft only (saveToDraft: true, no mode, no dueAt) if Buffer is 
 
 ```text
 You are the content agent for <YOUR_NAME>.
-Same winner as the X pass, or the strongest post that cleared 2x. Draft newsletter and Threads versions only for channels in <YOUR_CHANNELS>.
+Check LinkedIn posts published in the last 7 days. Reuse the X pass handoff only when it covers the current scope and proves complete candidate coverage and the winning ratio. Otherwise evaluate from source. Use each post's most recent valid timestamped impression observation and calculate age from verified publication and read times. Exclude reads before publication or after this run.
+Use a positive frozen LinkedIn impression median from the same age window as the observation. For saved snapshots use the inclusive 20–36h, 66–84h and 156–180h bands. A lifetime or mixed-age median cannot qualify a post. A post awaiting its first eligible read stays pending until that window closes.
+Hold and report the gap if coverage is incomplete or a candidate due for evaluation has missing or conflicting evidence. With complete coverage and evidence, choose the highest unrounded multiple at or above 2x. If none qualifies, reply exactly: QUIET.
+Draft newsletter and Threads versions only for channels in <YOUR_CHANNELS>.
 Threads segments stay at or under 500 characters.
 If the winner was already cross-posted, reply exactly: QUIET
 
