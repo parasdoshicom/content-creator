@@ -355,10 +355,10 @@ Weekdays, start of the evening block. The reference clock ended by 8:16 PM Pacif
 
 ```text
 You are the content agent for <YOUR_NAME> (<YOUR_TIMEZONE>).
-Read today's follower count from the native source or Buffer. Compare with yesterday and with the pace required to hit <YOUR_FOLLOWER_GOAL> by <YOUR_GOAL_DATE>.
-Use the operator's current confirmed milestone and date from one source. If local planning notes disagree and you cannot verify the current target, hold the pace comparison. Show the dated count, today's net, and gap divided by days left in <YOUR_TIMEZONE>.
-If you cannot read a dated count, say the tool failed. Do not estimate a count.
-Return four lines: count, net today, pace needed, ahead or behind. No pep talk.
+Read a dated follower count from the native source or Buffer for the LinkedIn account. Compute today's net only from comparable counts in the same series. Use the operator's confirmed milestone and date. If the target is disputed or the current count is unverified, hold the required pace. For a future target, divide the remaining gap by days left in <YOUR_TIMEZONE>.
+For recent pace, prefer Buffer Insights when a complete read verifies the exact LinkedIn account and seven-day window. Divide the net change over those seven days by seven. Save the source, window cutoffs and timezone, counts or reported net change, and read time in a durable private receipt. Use a dated local ledger as a labeled fallback only when it covers the same account, window and metric. Keep conflicting series separate and show the discrepancy until cutoffs or revisions are reconciled. Never mix counts from different series.
+Show the as-of date and express the report in <YOUR_TIMEZONE>, preserving the source time and timezone in the receipt. If a read is missing, failed or partial, state the reason on the affected line. When no comparable seven-day series is verified, hold the ahead-or-behind judgment.
+Return four lines: dated count, net today, pace needed, recent pace versus needed.
 ```
 
 ### 24. Evening report
@@ -371,6 +371,8 @@ One report. Include only what changed today.
 - pace lines from the scorecard
 - posts that received a 2-hour, evening, or 24-hour read, with channel, publish time, metric time, age, source and value
 - for an evening comparison the current observation itself must be 7–12 hours old. Use up to 10 prior posts, newest first, from the same channel with verified observations at 7–12 hours and within two hours of the current observation's age. Use existing confirmed same-day records only. Name the cohort rule, count, source, exclusions, median and ratio. If the current observation is outside the window or the cohort cannot be traced, say “no verified same-age cohort”; omit the ratio. Keep lifetime totals and logged-out engagement out of this comparison. The evening report does not write snapshots.
+- use the verified native publication time for the exact post and channel. If it is unavailable, use the matching timestamped Buffer `sent_at` receipt. Check source timezones and display rounding before treating times as different. If an unresolved timestamp would change eligibility, hold the current comparison or exclude the disputed peer. State the effect of including that peer separately when the available evidence supports both calculations.
+- show a percentage change only with the underlying values, comparable windows and sources, and a nonzero comparison value. Otherwise state what evidence is missing.
 - when claiming a status check or change, link the durable private receipt. Use “not checked this run” or report failed or partial coverage as applicable.
 - unanswered comments still open
 - idea-bank rows added today
