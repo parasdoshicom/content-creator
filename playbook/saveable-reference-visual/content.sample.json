@@ -1,0 +1,14 @@
+{
+  "layout": "checklist",
+  "kicker": "TEMPLATE SAMPLE, not for posting",
+  "title": "The building blocks a data team should maintain",
+  "subtitle": "Sample content for the renderer",
+  "items": [
+    {"label": "Metric definitions", "text": "One approved definition for each core metric."},
+    {"label": "Entities and keys", "text": "Define what a customer or an order is, model their keys, and constrain how they join."},
+    {"label": "Grain", "text": "Declare in code what one row stands for and which ways of adding it up are valid."}
+  ],
+  "footer": "Each block gets a named owner.",
+  "source": "Sample only. Replace with a published post of your own.",
+  "alt": "Checklist of three building blocks to maintain: metric definitions, entities and keys, and grain, each with a named owner."
+}
