@@ -27,6 +27,10 @@ Every prompt already includes these. They match [the head-of-social skill](../sk
 - If nothing material changed, the only output is `QUIET`.
 - No invented numbers. No employer names. No private names.
 - Reuse earlier reply suggestions for the same comment or mention permalink or provider ID when the private surfaced-items log is available and the wording still fits. A missing log is a coverage gap. Include the URL in the private handoff when you cannot record the item. Include wording only for a reply eligible for drafting.
+- Hitting growth and content goals is priority #1. Saving token usage is secondary.
+- Raw fetching stays in the coordinating agent. Seven heavy routines may offload ranking, deduplication, and reply or draft generation to one local Codex call (`codex` 0.177.4 or newer): Daily LinkedIn reply targets, Network boost picks, Reddit ICP pain points, Niche outlier hunt, Substack notes drafts, Cross-post LinkedIn winner, and Evening report. Schedules stay unchanged. If Codex errors, hits quota, or regresses quality, fall back at once to direct ranking and drafting.
+- Leave `2-hour stall check`, `Post momentum check`, `pre-publish-qa`, and `Mentions and risk sentry` on the direct path.
+- Same-day plus prior-day deduplication applies to LinkedIn reply targets PM, Network boost picks, Niche outlier hunt, and Accounts to follow. Run times stay the same.
 
 ## Clock
 

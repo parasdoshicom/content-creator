@@ -13,3 +13,6 @@ description: >-
 4. Public search lags LinkedIn by about a week. Say so. Do not present a stale post as if it were from today.
 5. Default floor: authors at or above `<YOUR_MIN_FOLLOWERS>` (start at 50,000). This is a hypothesis. Only include posts you actually opened and read.
 6. Return URL, author, post date in `<YOUR_TIMEZONE>`, and why a reply is worth it. Add a paste-ready comment only when the caller asked for one, in the operator's voice, about 40 words, evidence first, no "great post". Never post or comment yourself.
+7. Draft comments attribute a habit, number, or experience to the operator only when a published post or a confirmed note supports it. Leave questions about the operator's employer, job, or plans to the operator (handoff, no copy). No filler praise.
+8. Same-day and prior-day deduplication: exclude every URL already delivered today or yesterday on this shortlist. The afternoon pass also excludes the morning pass. If nothing new clears the bar, reply `QUIET`.
+9. Raw fetching stays in this agent. Heavy ranking, deduplication, and reply generation may go to one local Codex call (`codex` 0.177.4 or newer). Schedules stay unchanged. If Codex errors, hits quota, or regresses reply quality, rank and draft here. Hitting the growth goal outranks saving tokens.

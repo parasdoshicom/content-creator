@@ -1,6 +1,12 @@
 # content-creator
 
-The operating system behind one LinkedIn practice. As of Dec 1, 2026:
+The operating system behind one LinkedIn practice. Verified follower snapshot, Buffer Insights, Fri Dec 25, 2026 about 8:26 PM PT:
+
+- 20,459 LinkedIn followers
+- 7-day pace Dec 18 to Dec 25, 2026: 20,301 to 20,459 (+158, 22.6 a day)
+- 4,541 remaining over 96 days = 47.3 a day needed for 25,000 by Mar 31, 2027
+
+The Dec 1, 2026 screenshots in `assets/` are dated snapshots from that day, not the current count:
 
 - 614,847 impressions in the past year, up 92% year over year
 - 20,060 followers, up 7,889 / 58% year over year
@@ -9,9 +15,11 @@ The operating system behind one LinkedIn practice. As of Dec 1, 2026:
 
 That dollar figure is what the same reach would cost as paid LinkedIn ads at a senior B2B / tech rate of $50 to $100 per 1,000 impressions. It is an estimate. It is not revenue.
 
-Next milestone: 25,000 LinkedIn followers by the end of Q1 2027 (March 31, 2027). From 20,060 on Dec 1, 2026, 4,940 followers remain and 120 days remain, about 41 a day. Recent pace is about 25 a day. The evening report prints that gap.
+Next milestone: 25,000 LinkedIn followers by the end of Q1 2027 (March 31, 2027). The evening report prints the gap. Frozen baseline remains 2,327 impressions / 16 reactions plus comments.
 
 One agent drafts. You approve the exact text. Buffer is the only way a post goes live.
+
+The loop is self-improving. The agent picks tactics, slots, formats, and lineups from results. You approve exact drafts and slots. Hook options come from a library scored on 93 posts. Drafts are edited against a top-posts rubric. A saveable one-screen reference visual kit renders 1080x1350 frames. Heavy ranking and drafting can offload to local Codex (`codex` 0.177.4). Hitting growth and content goals is priority #1: if Codex errors, hits quota, or regresses quality, the agent falls back at once to direct ranking and drafting.
 
 **Visual explainer:** [parasdoshicom.github.io/content-creator](https://parasdoshicom.github.io/content-creator/)
 
@@ -34,12 +42,16 @@ You need a persistent agent (Grok Bot, Claude, or Cursor) with a workspace, a Bu
 ## Repo map
 
 - [index.html](index.html) is the GitHub Pages explainer
-- [assets/](assets/) holds the three screenshots the page loads
+- [assets/](assets/) holds the three Dec 1, 2026 screenshots the page loads
 - [skills/head-of-social/SKILL.md](skills/head-of-social/SKILL.md) is firm rules versus revisable tactics
-- [skills/social-draft-pipeline/SKILL.md](skills/social-draft-pipeline/SKILL.md) runs voice and image checks before you see a draft
+- [skills/social-draft-pipeline/SKILL.md](skills/social-draft-pipeline/SKILL.md) runs voice, hook, and image checks before you see a draft
 - [skills/buffer-slot-scheduler/SKILL.md](skills/buffer-slot-scheduler/SKILL.md) picks a free slot and will not schedule without approval
 - [skills/linkedin-reply-targets/SKILL.md](skills/linkedin-reply-targets/SKILL.md) finds reply targets without a logged-in LinkedIn browser
 - [skills/transcript-intake/SKILL.md](skills/transcript-intake/SKILL.md) refuses a cut-off transcript
+- [playbook/hook-library-summary.md](playbook/hook-library-summary.md) is the empirical hook findings from 93 posts
+- [playbook/top-posts-editing-rubric.md](playbook/top-posts-editing-rubric.md) is the editing checklist from the top posts
+- [playbook/saveable-reference-visual/](playbook/saveable-reference-visual/SPEC.md) is the 1080x1350 reference visual kit
+- [tools/codex_draft_loop.py](tools/codex_draft_loop.py), [tools/performance_brief.py](tools/performance_brief.py), and [tools/readability.py](tools/readability.py) are the local drafting, brief, and grade-level tools
 - [routines/README.md](routines/README.md) and [routines/catalog.md](routines/catalog.md) are the 32 routines, by cadence
 - [baseline/frozen-baseline-template.md](baseline/frozen-baseline-template.md), [baseline/snapshots.csv](baseline/snapshots.csv), and [baseline/idea-ledger.csv](baseline/idea-ledger.csv) are the scoreboard. Snapshots are the 24-hour, 72-hour, and 7-day reads. The ledger copies those rows. It does not use whatever Buffer shows on Sunday.
 - [docs/judgment-layer-buffer-vs-direct.md](docs/judgment-layer-buffer-vs-direct.md) is the publishing air gap

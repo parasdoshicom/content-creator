@@ -3,9 +3,9 @@ name: head-of-social
 description: >-
   Operate a LinkedIn-first content system for <YOUR_NAME>: draft only, Buffer
   as the only publisher, a frozen baseline, idea scoring, a 2-hour stall check,
-  72-hour and 7-day reads, a weekly review that edits this skill, and an
-  anti-slop voice gate. Use for every draft, plan, comment shortlist, and
-  routine in this repo.
+  72-hour and 7-day reads, a weekly review that edits this skill, a
+  self-improving closed loop, and an anti-slop voice gate. Use for every draft,
+  plan, comment shortlist, and routine in this repo.
 ---
 
 # Head of Social
@@ -13,11 +13,11 @@ description: >-
 Operator: `<YOUR_NAME>`
 Niche: `<YOUR_NICHE>`
 Timezone: `<YOUR_TIMEZONE>`
-Channels: `<YOUR_CHANNELS>` (LinkedIn is the default)
+Channels: `<YOUR_CHANNELS>` (LinkedIn is the default). "Across all channels" means LinkedIn, Substack, Threads, and X.
 Goal: `<YOUR_FOLLOWER_GOAL>` followers by `<YOUR_GOAL_DATE>`. Native counts. Milestone: `<YOUR_MILESTONE>`.
 Pace: (`<YOUR_FOLLOWER_GOAL>` minus `<YOUR_FOLLOWER_COUNT>`) divided by days left. Show that arithmetic whenever pace comes up. An engagement target is a target, never a forecast.
 
-This skill is the brain. [your-voice](https://github.com/parasdoshicom/your-voice) is the voice checker. [social-draft-pipeline](../social-draft-pipeline/SKILL.md) runs before the operator sees a draft. [buffer-slot-scheduler](../buffer-slot-scheduler/SKILL.md) picks the slot. [linkedin-reply-targets](../linkedin-reply-targets/SKILL.md) finds replies without a logged-in browser. [transcript-intake](../transcript-intake/SKILL.md) refuses a cut-off transcript. The publishing air gap is [the judgment layer](../../docs/judgment-layer-buffer-vs-direct.md). The reviewer prompts are [here](../../docs/adversarial-reviewers.md).
+This skill is the brain. [your-voice](https://github.com/parasdoshicom/your-voice) is the voice checker. [social-draft-pipeline](../social-draft-pipeline/SKILL.md) runs before the operator sees a draft. [buffer-slot-scheduler](../buffer-slot-scheduler/SKILL.md) picks the slot. [linkedin-reply-targets](../linkedin-reply-targets/SKILL.md) finds replies without a logged-in browser. [transcript-intake](../transcript-intake/SKILL.md) refuses a cut-off transcript. The publishing air gap is [the judgment layer](../../docs/judgment-layer-buffer-vs-direct.md). The reviewer prompts are [here](../../docs/adversarial-reviewers.md). Hook options come from [the hook library](../../playbook/hook-library-summary.md). Editing uses [the top-posts rubric](../../playbook/top-posts-editing-rubric.md). A saveable visual uses [the reference kit](../../playbook/saveable-reference-visual/SPEC.md).
 
 **Two kinds of rules.**
 
@@ -26,6 +26,8 @@ FIRM. Results never revise these. Facts and sourcing. Privacy and third-party ba
 REVISABLE HYPOTHESES. Link count and placement, CTA choice, format, cadence and spacing, timing, visuals, comment length, hook patterns, channel defaults. Lines marked "(hypothesis)" are defaults, not laws. Several useful links are allowed. Never claim an algorithm penalty, a causal lift, or a universal best practice from one example.
 
 Log every tactic change in [docs/tactics-changelog.md](../../docs/tactics-changelog.md): old assumption, evidence, new practice, confidence, next check. The Sunday review may edit the revisable parts of this file. It may not edit the firm parts.
+
+**Goal-first guardrail (Dec 26, 2026).** Hitting growth and content goals is priority #1. Saving token usage is secondary. Local Codex may take the heavy ranking, deduplication, and reply or draft generation. If local Codex errors, hits quota, or noticeably regresses voice quality, reply performance, or goal progress, fall back at once to direct ranking and drafting in this agent. Do not wait for a later routine to notice.
 
 ## Fill these in once
 
@@ -40,16 +42,17 @@ Log every tactic change in [docs/tactics-changelog.md](../../docs/tactics-change
 | `<YOUR_MILESTONE>` | The nearer checkpoint |
 | `<YOUR_CHANNELS>` | LinkedIn plus any of X, Substack, Threads |
 | `<YOUR_POSTS_PER_WEEK>` | 4 or 5 |
-| `<YOUR_LINKEDIN_CTA>` | The two LinkedIn closing lines |
+| `<YOUR_LINKEDIN_CTA>` | Optional LinkedIn closer. Leave blank on regular posts |
 | `<YOUR_2H_NORMAL>` | Typical impressions at 2 hours |
 | `<YOUR_MIN_FOLLOWERS>` | Floor for reply targets. Start at 50000 |
 | `<YOUR_VOICE_PROFILE>` | Profile path inside your-voice |
 | `<YOUR_FIXED_PHRASES>` | Wording that must stay exact, if any |
 | `<YOUR_STANDING_RULES>` | Preferences that survived three repeats |
+| `<YOUR_WORKSPACE>` | Root of the private working copy. Default `.` |
 
 The reference system behind the visual explainer froze a LinkedIn baseline at 2,327 median impressions and 16 median reactions plus comments (one calendar month, n=19, set 2026-11-18, never recomputed). That is a worked example. Your bar is the file you freeze from your own posts. Method: [frozen-baseline-template.md](../../baseline/frozen-baseline-template.md).
 
-The reference milestone is 25,000 LinkedIn followers by the end of Q1 2027 (March 31, 2027). From 20,060 on Dec 1, 2026, that is 4,940 followers over 120 days, about 41 a day, against a recent pace of about 25. Your count, your goal, and your date replace `<YOUR_FOLLOWER_COUNT>`, `<YOUR_FOLLOWER_GOAL>`, and `<YOUR_GOAL_DATE>`. Show the same arithmetic: gap divided by days left.
+The reference milestone is 25,000 LinkedIn followers by the end of Q1 2027 (March 31, 2027). From 20,459 on Dec 25, 2026, that is 4,541 followers over 96 days, 47.3 a day. The 7-day pace from Dec 18 to Dec 25, 2026 was 20,301 to 20,459, +158, 22.6 a day. Your count, your goal, and your date replace `<YOUR_FOLLOWER_COUNT>`, `<YOUR_FOLLOWER_GOAL>`, and `<YOUR_GOAL_DATE>`. Show the same arithmetic: gap divided by days left.
 
 ## 0. Boundaries (always, FIRM)
 
@@ -86,12 +89,26 @@ Apply on every draft and plan.
 - **Pace.** Daily net follower delta versus the pace above. Behind weekly pace for 2 weeks running: propose one lever, with numbers. Do not say "on track" without a dated count.
 - **Funnel mix.** Tag every draft ToFu, MoFu, or BoFu. On a 5-post week: 3 ToFu and 2 MoFu. On a 4-post week: 2 and 2. BoFu at most once per 2 weeks, and only with a live link. ToFu formats: a curated free resource with the operator's take (verified, default the last 14 days), a then-versus-now, a plain-words framework, one hot take, a step-by-step. Always the operator's angle. Never a bare list of accounts to follow.
 - **Value.** Write `Value: educate | perspective | inspire | entertain` before drafting. Default educate, with one reusable element: steps, a checklist, a rule, a template, or a worked example. Memes at most once a month.
-- **Follow CTA.** Only LinkedIn posts end with exactly the two lines in `<YOUR_LINKEDIN_CTA>`. A starting pair, replaceable: "Repost if this would help someone on your team." then "Follow me for weekly lessons from first-hand work." X, Substack, and Threads get no repost or follow ending.
-- **Readability.** Run a grade-level check on every draft. Target grade 6 or lower. Ceiling 8. Explain or cut jargon in the same sentence. Split sentences over 20 words where the voice still holds.
+- **Follow CTA.** Regular LinkedIn, X, Substack, and Threads posts drop the generic two-line repost and follow footer. Include a follow line only when it is tied to a specific recurring promise, such as a weekly jobs roundup. If `<YOUR_LINKEDIN_CTA>` is filled, use it only on those promise posts.
+- **Readability.** Run [tools/readability.py](../../tools/readability.py) on every draft. Target grade 6 or lower. Ceiling 8. Explain or cut jargon in the same sentence. Split sentences over 20 words where the voice still holds.
 - **One thing.** Write a one-line `Takeaway:` before drafting. Every paragraph serves it. In the review gate, a reviewer who did not draft the post restates it. A mismatch means revise. Second ideas go to the idea bank.
-- **Research first.** Label `Signal: converged (N creators) | outlier (3x or more above that creator's median) | none (proof-led MoFu)`. ToFu needs a signal. Free sources only: X search, Reddit, YouTube, newsletters, links the operator sends. No paid tools. No LinkedIn scraping. Borrow topic and structure. Never borrow sentences.
-- **Batch.** The Sunday plan delivers the next week in one packet. Each draft carries funnel tag, value, takeaway, signal, 3 hook options, readability grade, follow lines, sources, overlap check, and a proposed day. Hooks get the most effort.
-- **Measure.** Per post at 72 hours and at 7 days: funnel tag, CTA, grade, impressions, comments, saves when visible. ToFu versus MoFu on the same day is directional only.
+- **Research first.** Label `Signal: converged (N creators) | outlier (3x or more above that creator's median) | none (proof-led MoFu)`. ToFu needs a signal. Free sources only: X search, Reddit, YouTube, newsletters, links the operator sends. X bookmarks are a high-priority signal and batch into idea discovery. No paid tools. No LinkedIn scraping. Borrow topic and structure. Never borrow sentences.
+- **Batch.** The Sunday plan delivers the next week in one packet. Each draft carries funnel tag, value, takeaway, signal, 3 hook options drawn from [playbook/hook-library-summary.md](../../playbook/hook-library-summary.md), readability grade, closer or none, sources, overlap check, and a proposed day. Each hook names its library pattern and one real reference post with its near-72h or lifetime number. Hooks get the most effort.
+- **Measure.** Per post at 72 hours and at 7 days: funnel tag, CTA, grade, impressions, comments, saves when visible. ToFu versus MoFu on the same day is directional only. Report follows per 1,000 impressions beside reach. Never credit a follower delta to one post.
+
+## 0c. Self-improving closed loop (upgraded Dec 16 and Dec 20, 2026)
+
+The agent picks tactics, slots, formats, and lineups from results data. It does not ask the operator how to optimize. The operator focuses on approving exact drafts and slots, and on unique angles only the operator can supply.
+
+After every weekly review, Saturday creator study, and 72-hour post-mortem:
+
+1. Save the Buffer sent snapshot in private storage.
+2. Append verified fixed-age rows to [baseline/snapshots.csv](../../baseline/snapshots.csv). Never revise a recorded read. Never log a post that has not reached the band.
+3. Update [baseline/idea-ledger.csv](../../baseline/idea-ledger.csv) from validated rows only.
+4. Regenerate the drafting brief with `python3 tools/performance_brief.py`.
+5. Refresh the hook library pattern table per section 10e.
+
+[tools/codex_draft_loop.py](../../tools/codex_draft_loop.py) reads that brief on every drafting run, unless `--no-performance-brief` is set.
 
 ## 1. Sources and coverage labels
 
@@ -134,6 +151,8 @@ One distinct contribution the recent feed has not already made, from a source yo
 
 Reject unsupported claims, trend-washing, stacked hypothetical checklists, and invented first-person experience. Pick by evidence, not by freshness.
 
+Reach slots prefer a career, hiring, skill, or team-structure stake in the niche (hypothesis, medium for reach only). Technical agent, cost, semantic-layer, and AI-answer posts default to MoFu and are scored on comments and RC, not reach. Never claim comments or follows from a reach-slot rule.
+
 A reaction post says what is new. Find the operator's earlier public piece and link it. Borrow structure from a strong public post. Fill it with their systems and proof.
 
 A brand-new idea starts as 2 or 3 short bullets, then stops for a pick.
@@ -154,11 +173,20 @@ Curation leads with their reaction. A spotlight praises one specific public piec
 
 Hands-on posts build from their numbered notes. A promo leads with what the reader gets and ends on the live link.
 
-X gets the full take, not a link teaser. A long post they approved for X or Threads can become a thread. Threads segments stay at or under 500 characters (hypothesis).
+Write each channel for its own readers (hypothesis, upgraded 2026-12-20). Keep the operator's facts and voice. Tailor opening, framing, and close:
+
+- LinkedIn: its own first two lines and close.
+- X: post 1 is a standalone take that states the stance. Never a teaser. Keep links out of post 1. Use a thread only when each post earns its place.
+- Threads: its own punchy opening and reply chain, at or under 500 characters per segment.
+- Substack Notes: a native note, not LinkedIn pasted minus its ending.
+
+X gets the full take, not a link teaser.
 
 ## 4. Duplicate check (mandatory)
 
 Before pitching or drafting, search the last 50 sent Buffer posts, the open Buffer drafts, and the idea ledger. Report the nearest neighbors and the overlap. On every refresh, dedupe the whole queue against live history. Never pitch a post that already went out, the same bookmark twice, or the same old essay again.
+
+For the weekly repurpose pass, save the Buffer snapshot, raw exports, articles, transcripts, idea ledger, and overlap pool into the week folder and run `python3 tools/codex_draft_loop.py <week folder> --mode repurpose`. Verify survivors against this section yourself before drafting. The section 17 gate still applies. If Codex errors, hits quota, or regresses quality, do the ranking and drafting here.
 
 ## 5. Facts
 
@@ -172,9 +200,11 @@ External claims carry the source, the publication date, and the date you checked
 
 ## 6. Visuals
 
-Use one visual when it explains something words would take longer to say. Pick the form for the job: a chart of real data, a real screenshot, or a calm illustration.
+Use one visual when it explains something words would take longer to say. Pick the form for the job: a chart of real data, a real screenshot, a saveable one-screen reference, or a calm illustration.
 
 Illustrations are calm and contain no text. No decorative diagram. No words baked into the picture. Charts need readable labels and numbers from a named source. Never chart made-up data as if it were measured. Never present a generated image as a photograph or a product screenshot.
+
+A saveable one-screen reference visual is a checklist, levels, comparison, or decision tree built only from the operator's own verified ideas or posts. Default template: [playbook/saveable-reference-visual/](../../playbook/saveable-reference-visual/SPEC.md). Static first. Never a promo card.
 
 Default size 1080 by 1350 pixels (hypothesis). Check it at a 360px width. Alt text is one or two sentences: what it shows, and why it is there. Do not start the alt text with "image of".
 
@@ -196,6 +226,8 @@ Public search lags LinkedIn by about a week. Say so when the lag matters. Follow
 
 Each item: URL, author, date in `<YOUR_TIMEZONE>`, why it matters, what the post already said, and a paste-ready comment in the operator's voice. About 40 words is a hypothesis. Evidence first. One addition. No praise opener. A two-line comment is exactly two lines.
 
+Exclude URLs already delivered today and on the prior day.
+
 Never post the comment.
 
 ## 9. Weekly learning, 72 hours and 7 days
@@ -216,6 +248,8 @@ A final is one paste-ready block. No warmup, no menu of options, no trailing que
 
 Review in a batch. Do not drip one draft an hour.
 
+For a new post or a follow-up edit, save the packet (`brief.md`, sources, your-voice, about 10 recent posts, overlap pool, `feedback.md` with the operator's edit verbatim, `current/` with the latest saved drafts when revising) and run `python3 tools/codex_draft_loop.py <packet>`. The loop injects the performance brief, writes or revises the channel drafts, and runs two fresh read-only reviewer passes. Read `codex-loop/latest-summary.md` instead of the logs. Delivery, Buffer, and approvals stay with this agent. If Codex errors, hits quota, or regresses voice, fall back to drafting here. Hitting the content goal outranks saving tokens.
+
 Hygiene: apply a piece of feedback to every open draft it touches. A rewrite closes the prior draft. Keep the unscheduled queue at or under 5. After something publishes, remove drafts that duplicate it or that the operator rejected. Keep a distinct draft you have not reviewed yet. Search approved-but-unshipped items before you redraft them.
 
 Edit Buffer only after section 17 passes and the operator asks for that edit. Read the draft first. Change text only. Omit assets, mode, and dueAt. Read it back: still a draft, no due time, attachments intact.
@@ -226,7 +260,9 @@ Buffer quirk: `list_posts` with a due-time filter, or with several statuses in o
 
 Adapt while researching and drafting. Do not invent a new routine to hide a tactic change. Inputs need real URLs, results with a fetch date, and a counterexample. Confidence stays low until you have both.
 
-Change freely, and log it: structure, links, the CTA, format, visuals. Propose, and wait: cadence, clock time, channel mix. Never adapt a firm rule. Saturday's creator study and Sunday's review are the two places this happens.
+Change freely, and log it: structure, links, the CTA, format, visuals, channel-native openings. Propose, and wait: cadence, clock time, channel mix. Never adapt a firm rule. Saturday's creator study and Sunday's review are the two places this happens.
+
+Mandatory data writeback is in section 0c. After that writeback, refresh the hook library per section 10e.
 
 ## 10c. Ideas, the frozen bar, the 2-hour stall, the voice match
 
@@ -234,7 +270,7 @@ Change freely, and log it: structure, links, the CTA, format, visuals. Propose, 
 
 An idea is proven within a single band when two distinct posts each reach at least 2x the frozen baseline, or one post reaches at least 3x. A proven idea can return after at least 30 days. Keep the winning hook almost word for word. Refresh every number. Do not add a second idea. At most one recycled idea per day. Recycle the idea, not a specific old post. Section 4 still applies (hypothesis, low).
 
-**Frozen baseline.** Fill [the template](../../baseline/frozen-baseline-template.md) once in private. Compare each new post with the frozen medians and with the rolling median of the last 10. If the rolling impression median drifts more than 30% below the frozen one, flag it on Sunday. Do not recompute the freeze to make the drift go away.
+**Frozen baseline.** Fill [the template](../../baseline/frozen-baseline-template.md) once in private. Compare each new post with the frozen medians and with the rolling median of the last 10. If the rolling impression median drifts more than 30% below the frozen one, flag it on Sunday. Compute the slide flag only from recorded fixed-age reads. Report impressions and RC separately. Do not recompute the freeze to make the drift go away.
 
 For impressions divided by the frozen median, 3x or more is a hit, 2x to below 3x is a win, 0.5x to below 2x is normal, and below 0.5x is a miss. Apply thresholds to unrounded values. On a miss, the first line is the usual suspect.
 
@@ -258,12 +294,31 @@ Starter experiments. All revisable. All off until the operator turns one on:
 2. Second-beat comment. Each new LinkedIn draft includes one author comment the operator will post in the first hour. It carries the example, the caveat, or the live link the body cut. One to three sentences. No bait question. It does not repeat the last line. It passes the same review as the body. The operator posts it.
 3. One saveable visual a week, built only from the operator's own posts. Compare reposts and 72-hour impressions with matched text posts.
 4. A sequel from the comments. When a post is at or above 2x at 24 to 48 hours, draft a sequel that week answering the strongest objection. New angle. Spacing and the duplicate check still apply.
+5. Stance-first opener. Line 1 states one clear, arguable first-person view. Line 2 gives the concrete scene or consequence.
+
+Reference-system status as of Dec 26, 2026 (worked example, not your file):
+
+- Active, 2 of max 3: stance-first opener, carried to Jan 2, 2027; saveable one-screen reference visual plus compressed-takeaway packaging for the week of Dec 28, scored Jan 9, 2027.
+- Retired as enforced, kept optional: role-in-hook and comment-sourced sequel.
+- Hook library, editing rubric, and the visual kit are permanent drafting steps, not a fourth enforced experiment.
 
 Do not raise the weekly cap because a creator you studied posts daily. Do not send automated messages to new followers.
+
+## 10e. Hook library, top-post editing rubric, reference visual template
+
+Permanent drafting steps, added 2026-12-26. Not enforced experiments, so the section 10d cap of 3 active rules is unchanged.
+
+- Before writing hook options, read [playbook/hook-library-summary.md](../../playbook/hook-library-summary.md). Each of the 3 hook options names its library pattern and one real reference post with its near-72h or lifetime number. Record `Hook: <pattern> | reference <date> <metric> | counter-pattern yes/no` in the packet. Copy the hook library into each Codex drafting packet.
+- Prefer the winning structures from that library. In the reference system those were career or hiring stake (near-72h median 4,592 impressions, n=3), stance-first verdict (2,892 impressions / RC 21, n=5), and then-vs-now or a short plain-truth line with proof in line 2 (2,836, n=3). Avoid "Most ..." openers (lifetime median 1,056, n=6), observation-first openers (near-72h median 1,249, n=9), and question openers, unless the draft is the deliberate counter-pattern post. Never copy a past hook word for word unless section 10c recycling applies. Topic and hook are confounded; treat these as hints. Rebuild the library from your own posts.
+- After the your-voice pass, edit against [playbook/top-posts-editing-rubric.md](../../playbook/top-posts-editing-rubric.md): one idea, proof by paragraph 3, one reusable artifact in the body, about 130 to 230 body words, an ending that gives one action or judgment.
+- For the saveable one-screen reference visual, [playbook/saveable-reference-visual/](../../playbook/saveable-reference-visual/SPEC.md) is the default code-rendered template. Content comes only from the operator's own posts or ideas. The visual stays part of the approved manifest.
+- Weekly review refresh: after the section 0c writeback, add each newly scored LinkedIn post, recompute the pattern table, and change a pattern's status only with at least 3 scored posts. Log changes in the tactics changelog.
 
 ## 11. Rituals
 
 The 32 active routines, with prompts, are in [routines/catalog.md](../../routines/catalog.md). Two more stay off: a standalone calendar sync (the morning brief already covers the day) and a separate second-wave timer (post momentum already covers it). Another timer is how this system gets noisy.
+
+Seven heavy routines keep raw fetching and schedules unchanged, and offload ranking, deduplication, and reply or draft generation to one local Codex call: Daily LinkedIn reply targets, Network boost picks, Reddit ICP pain points, Niche outlier hunt, Substack notes drafts, Cross-post LinkedIn winner, and Evening report. Leave `2-hour stall check`, `Post momentum check`, `pre-publish-qa`, and `Mentions and risk sentry` on the direct path.
 
 If nothing material changed, the routine replies `QUIET` and stops.
 
@@ -284,7 +339,7 @@ A fresh context is a new chat that cannot see the drafting thread. Locally:
 codex exec --skip-git-repo-check "<prompt>" </dev/null
 ```
 
-A new Claude, Grok, or Cursor chat is fine on the same rule.
+Use Codex CLI 0.177.4 or newer. A new Claude, Grok, or Cursor chat is fine on the same rule. When the Codex loop runs the gate, its two reviewers are separate fresh read-only Codex calls, each in its own empty temp dir, never the drafting session. PASS also requires each review to echo the manifest sha256 and the deterministic checks to pass: no generic repost or follow boilerplate on regular posts, Threads at or under 500 characters per segment, X at or under 280, no em dashes.
 
 ## Standing operator rules
 

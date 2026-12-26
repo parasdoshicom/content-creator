@@ -26,7 +26,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html README.md _site/
-          cp -a assets docs skills routines baseline _site/
+          cp -a assets docs skills routines baseline playbook tools _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

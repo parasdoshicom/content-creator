@@ -8,7 +8,7 @@ One way to force a fresh local process:
 codex exec --skip-git-repo-check "<prompt>" </dev/null
 ```
 
-A new Claude, Grok, or Cursor chat with the same prompt is equivalent, if that chat did not draft the post.
+A new Claude, Grok, or Cursor chat with the same prompt is equivalent, if that chat did not draft the post. The shared loop in `tools/codex_draft_loop.py` runs the same two fresh read-only reviewer passes. Use Codex CLI 0.177.4 or newer. If Codex errors, hits quota, or regresses quality, run the two reviewers in this agent. Hitting the content goal outranks saving tokens.
 
 Build the packet first, from [the review gate](../skills/head-of-social/SKILL.md):
 
@@ -47,8 +47,8 @@ Fail the draft if any of these are true:
 - A closing question is the default closer. An either/or question is allowed only if the packet says that experiment is on for this draft, the question is specific, and it is not "How does your team...?".
 - Grade level is above 8, or jargon is not explained in the same sentence. Target is 6.
 - The voice does not match the 10 sample posts in length, sentence shape, and rough edges. Smooth, symmetrical paragraphs are a miss.
-- The first two lines do not contain the hook.
-- LinkedIn is missing the operator's two CTA lines, or X, Substack, or Threads still has them.
+- The first two lines do not contain the hook, or the packet does not name the hook-library pattern and reference post.
+- A regular post still carries generic repost or follow boilerplate. A follow line is allowed only when the packet says it is tied to a specific recurring promise. X, Substack, and Threads never carry that LinkedIn closer.
 - A blank was left for the operator to fill. Inferred experience is not labeled "check: inferred" in the notes.
 - The draft adds a story, number, or name that is not in the packet.
 
